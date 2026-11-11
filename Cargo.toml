@@ -1,0 +1,11 @@
+[package]
+name = "rust-gpt-lab"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]
+members = ["crates/tensor"]
+resolver = "3"
+
+[dependencies]
+tensor = { path = "crates/tensor" }
