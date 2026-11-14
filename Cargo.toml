@@ -4,8 +4,11 @@ version = "0.1.0"
 edition = "2024"
 
 [workspace]
-members = ["crates/tensor"]
+members = ["crates/tensor", "experiments/001-matmul"]
 resolver = "3"
 
 [dependencies]
+tensor = { path = "crates/tensor" }
+
+[workspace.dependencies]
 tensor = { path = "crates/tensor" }

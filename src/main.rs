@@ -12,7 +12,7 @@ fn main() {
 
     println!("{:?}", m1);
 
-    let (row, column) = (3, 2);
+    let (row, column) = (2, 2);
 
     match m1.get(row, column){
         Some(value) => println!("element at ({row},{column}): {value}"),

@@ -3,6 +3,13 @@
 version = 4
 
 [[package]]
+name = "experiment-matmul"
+version = "0.1.0"
+dependencies = [
+ "tensor",
+]
+
+[[package]]
 name = "rust-gpt-lab"
 version = "0.1.0"
 dependencies = [
