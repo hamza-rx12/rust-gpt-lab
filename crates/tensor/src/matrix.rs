@@ -1,4 +1,4 @@
-#[derive(Debug)]
+#[derive(Debug, PartialEq)]
 pub struct Matrix{
     rows: usize,
     columns: usize,
@@ -70,4 +70,63 @@ impl Matrix{
 //  1  2      1  2  3
 //  3  4      4  5  5
 //
-//
+
+#[cfg(test)]
+mod tests{
+    use super::*;
+
+    #[test]
+    fn matmul_rectangular_matrices(){
+        let a = Matrix::from_vec(2, 3, vec![1.0, 2.0, 3.0, 4.0, 5.0, 6.0]).unwrap();
+        let b = Matrix::from_vec(3, 2, vec![7.0, 8.0, 9.0, 10.0, 11.0, 12.0]).unwrap();
+
+        let result = a.matmul(&b).unwrap();
+
+        assert_eq!(result.rows, 2);
+        assert_eq!(result.columns, 2);
+        assert_eq!(result.data,vec![58.0, 64.0, 139.0, 154.0]);
+    }
+
+
+    #[test]
+    fn matmul_rejects_incompatible_shapes() {
+        let a = Matrix::from_vec(2, 3, vec![1.0; 6]).unwrap();
+        let b = Matrix::from_vec(2, 2, vec![1.0; 4]).unwrap();
+
+        assert!(a.matmul(&b).is_err());
+    }
+
+
+    #[test]
+    fn matmul_identity_multiplication(){
+        let a = Matrix::from_vec(3, 2, vec![1.0, 2.0, 3.0, 4.0, 5.0, 6.0]).unwrap();
+        let b = Matrix::from_vec(2, 1, vec![4.0, 7.0]).unwrap();
+        let i = Matrix::from_vec(2, 2, vec![1.0, 0.0, 0.0, 1.0]).unwrap();
+
+        assert_eq!(a.matmul(&i).unwrap(), a);
+        assert_eq!(i.matmul(&b).unwrap(), b);
+    }
+
+
+    #[test]
+    fn matmul_zeros_multiplication(){
+        let a = Matrix::from_vec(2, 2, vec![1.0, 2.0, 3.0, 4.0]).unwrap();
+        let z = Matrix::from_vec(2, 2, vec![0.0;4]).unwrap();
+
+        assert_eq!(a.matmul(&z).unwrap(), z);
+        assert_eq!(z.matmul(&a).unwrap(), z);
+    }
+
+
+    #[test]
+    fn matmul_preserves_rectangular_output_shape() {
+        let a = Matrix::from_vec(2, 1, vec![2.0, 3.0]).unwrap();
+        let b = Matrix::from_vec(1, 3, vec![4.0, 5.0, 6.0]).unwrap();
+
+        let result = a.matmul(&b).unwrap();
+
+        assert_eq!(result.rows, 2);
+        assert_eq!(result.columns, 3);
+        assert_eq!(result.data, vec![8.0, 10.0, 12.0, 12.0, 15.0, 18.0]);
+    }
+}
