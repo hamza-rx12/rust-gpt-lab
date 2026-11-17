@@ -31,9 +31,10 @@ fn benchmark_size(
     size: usize,
     warmups: usize,
     repetitions: usize,
+    seed: Option<u64>,
 ) -> BenchmarkResult {
 
-    let mut rng = StdRng::seed_from_u64(42);
+    let mut rng = StdRng::seed_from_u64(seed.unwrap_or(42));
     let data_a: Vec<f32> = (0..size*size).map(|_| rng.random_range(-1.0..1.0)).collect();
     let data_b: Vec<f32> = (0..size*size).map(|_| rng.random_range(-1.0..1.0)).collect();
 
@@ -49,10 +50,10 @@ fn benchmark_size(
 
     for _ in 0..repetitions {
         let start = Instant::now();
-        
+ 
         let result = black_box(&a).matmul(black_box(&b)).unwrap();
         black_box(&result);
-        
+
         let end = start.elapsed();
 
         measurements.push(end);
@@ -68,13 +69,16 @@ pub fn run_benchmark(
     sizes: &[usize],
     warmups: usize,
     repetitions: usize,
+    seed: impl Into<Option<u64>>,
 ) -> Vec<BenchmarkResult>{
 
     assert!(repetitions > 0, "Need at least one repetition!");
 
+    let seed = seed.into();
+
     let mut results = Vec::with_capacity(sizes.len());
     for &size in sizes {
-        results.push(benchmark_size(size, warmups, repetitions));
+        results.push(benchmark_size(size, warmups, repetitions, seed));
     }
 
     results

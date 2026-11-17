@@ -1,0 +1,6 @@
+{
+  "warmups": 1,
+  "repetitions": 3,
+  "seed": 42,
+  "opt_level": 0
+}

@@ -6,3 +6,7 @@ edition = "2024"
 [dependencies]
 tensor = { workspace = true }
 rand = "0.10"
+chrono = "0.4"
+csv = "1.4"
+serde = {version = "1.0", features = ["derive"]}
+serde_json = "1"
