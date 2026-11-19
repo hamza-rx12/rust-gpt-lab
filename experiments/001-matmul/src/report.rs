@@ -43,14 +43,14 @@ fn save_measurements(
     let path = directory.join("measurements.csv");
 
     let mut writer = csv::Writer::from_path(path)?;
-    writer.write_record(["size", "trial", "elapsed_ms"])?;
+    writer.write_record(["size", "trial", "elapsed_ns"])?;
 
     for r in results {
         for (index, elapsed) in r.measurements.iter().enumerate() {
             writer.serialize((
                 r.size,
                 index + 1,
-                elapsed.as_millis(),
+                elapsed.as_nanos(),
             ))?;
         }
     }
@@ -70,15 +70,15 @@ fn save_summary(
     let path = directory.join("summary.csv");
 
     let mut writer = csv::Writer::from_path(path)?;
-    writer.write_record(["size", "samples", "min_ms", "median_ms", "max_ms"])?;
+    writer.write_record(["size", "samples", "min_ns", "median_ns", "make_ns"])?;
  
     for r in results {
         writer.serialize((
             r.size,
             r.measurements.len(),
-            r.measurements.iter().min().unwrap().as_millis(),
-            r.median.as_millis(),
-            r.measurements.iter().max().unwrap().as_millis(),
+            r.measurements.iter().min().unwrap().as_nanos(),
+            r.median.as_nanos(),
+            r.measurements.iter().max().unwrap().as_nanos(),
 
         ))?;
     }

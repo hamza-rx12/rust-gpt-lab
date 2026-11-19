@@ -40,6 +40,36 @@ impl Matrix{
             return Err(format!("Uncompatible multiplication of size ({},{}) with size ({},{})", s_rows, s_cols, o_rows, o_cols));
         }
 
+        let output_len = s_rows
+            .checked_mul(o_cols)
+            .ok_or_else(|| String::from("Matrix dimensionsoverflow!"))?;
+
+        let mut result: Vec<f32> = vec![0.0; output_len];
+
+        for i in 0..s_rows{
+ 
+            let row = &self.data[i * s_cols .. (i + 1) * s_cols];
+
+
+            for (k, &v) in row.iter().enumerate(){
+                for j in 0..o_cols {
+                    result[i * o_cols + j] += v * other.data[k * o_cols + j];
+                }
+            }
+        }
+        
+        Matrix::from_vec(s_rows, o_cols, result)
+    }
+
+
+    pub fn matmul1(&self, other: &Matrix) -> Result<Matrix, String>{
+        let (s_rows, s_cols) = (self.rows, self.columns);
+        let (o_rows, o_cols) = (other.rows, other.columns);
+
+        if s_cols != o_rows{
+            return Err(format!("Uncompatible multiplication of size ({},{}) with size ({},{})", s_rows, s_cols, o_rows, o_cols));
+        }
+
         let mut result: Vec<f32> = Vec::new();
 
         for i in 0..s_rows{
@@ -61,7 +91,6 @@ impl Matrix{
 
         Matrix::from_vec(s_rows, o_cols, result)
     }
-
 }
 
 // let o_column = other.data.iter().skip(other.rows).copied().collect();
